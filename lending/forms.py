@@ -27,7 +27,7 @@ class IssueBookForm(forms.Form):
     loan_duration_days = forms.IntegerField(
         initial=14,
         min_value=1,
-        max_value=90,
+        max_value=21,
         label='Loan period (days)',
         widget=forms.NumberInput(attrs={
             'class': 'w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-400 outline-none',

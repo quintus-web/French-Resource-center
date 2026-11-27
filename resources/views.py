@@ -1,6 +1,36 @@
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from django.shortcuts import get_object_or_404, render
-from .models import Resource, BookCopy
+from django.shortcuts import get_object_or_404, redirect, render
+from .forms import AddResourceForm
+from .models import Author, Resource, BookCopy
+
+
+@login_required
+def add_resource(request):
+    if request.method == 'POST':
+        form = AddResourceForm(request.POST)
+        if form.is_valid():
+            resource = form.save()
+            first = form.cleaned_data.get('author_first_name', '').strip()
+            last = form.cleaned_data.get('author_last_name', '').strip()
+            if last:
+                author, _ = Author.objects.get_or_create(last_name=last, first_name=first)
+                resource.authors.add(author)
+            accession = form.cleaned_data['accession_number'].strip().upper()
+            shelf = form.cleaned_data.get('shelf_location', '').strip()
+            BookCopy.objects.create(
+                resource=resource,
+                accession_number=accession,
+                shelf_location=shelf,
+                status='AVAILABLE',
+            )
+            messages.success(request, f"'{resource.title}' added successfully.")
+        else:
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request, f"{field}: {error}")
+    return redirect('resources:catalogue')
 
 
 def catalogue(request):
