@@ -12,4 +12,13 @@ class AddResourceForm(forms.ModelForm):
 
     class Meta:
         model = Resource
-        fields = ['title', 'level', 'category', 'language', 'publication_year', 'description']
+        fields = ['title', 'level', 'category', 'language', 'publication_year', 'description', 'cover_image']
+
+
+class EditResourceForm(forms.ModelForm):
+    author_first_name = forms.CharField(max_length=100, required=False, label="Author First Name")
+    author_last_name = forms.CharField(max_length=100, required=False, label="Author Last Name")
+
+    class Meta:
+        model = Resource
+        fields = ['title', 'level', 'category', 'language', 'publication_year', 'description', 'cover_image']
