@@ -9,7 +9,7 @@ from .models import Author, Resource, BookCopy
 @login_required
 def add_resource(request):
     if request.method == 'POST':
-        form = AddResourceForm(request.POST, request.FILES)
+        form = AddResourceForm(request.POST)
         if form.is_valid():
             resource = form.save()
             first = form.cleaned_data.get('author_first_name', '').strip()
@@ -69,7 +69,7 @@ def catalogue(request):
 def edit_resource(request, pk):
     resource = get_object_or_404(Resource, pk=pk)
     if request.method == 'POST':
-        form = EditResourceForm(request.POST, request.FILES, instance=resource)
+        form = EditResourceForm(request.POST, instance=resource)
         if form.is_valid():
             resource = form.save()
             first = form.cleaned_data.get('author_first_name', '').strip()

@@ -120,9 +120,9 @@ class Resource(models.Model):
 
     # Description & media
     description = models.TextField(blank=True, help_text="Brief synopsis or syllabus relevance")
-    cover_image = models.ImageField(
-        upload_to='covers/%Y/', blank=True, null=True,
-        help_text="Front cover thumbnail"
+    cover_image = models.URLField(
+        blank=True,
+        help_text="Paste a direct image URL for the cover"
     )
 
     created_at = models.DateTimeField(auto_now_add=True)

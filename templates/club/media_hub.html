@@ -10,26 +10,31 @@
       <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Galerie &amp; Ressources Multimédia</h1>
       <p class="text-sm text-slate-500">French Club audio podcasts, event photo albums, and official study documents.</p>
     </div>
-    
-    <!-- Action Button Group -->
+    {% if user.is_authenticated %}
     <div class="flex items-center gap-2 flex-wrap">
       <a href="{% url 'lending:dashboard' %}" class="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition-colors">
         <i class="fa-solid fa-arrow-left text-slate-400" aria-hidden="true"></i>
         <span>Circulation Desk</span>
       </a>
-      <a href="/admin/club/eventphoto/add/" class="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 shadow-sm transition-colors">
+      <button onclick="openModal('photoModal')" class="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 shadow-sm transition-colors">
         <i class="fa-solid fa-camera" aria-hidden="true"></i>
         <span>Add Photo</span>
-      </a>
-      <a href="/admin/club/podcast/add/" class="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 shadow-sm transition-colors">
+      </button>
+      <button onclick="openModal('podcastModal')" class="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 shadow-sm transition-colors">
         <i class="fa-solid fa-podcast" aria-hidden="true"></i>
         <span>Add Podcast</span>
-      </a>
-      <a href="/admin/club/clubdocument/add/" class="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 shadow-sm transition-colors">
+      </button>
+      <button onclick="openModal('docModal')" class="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 shadow-sm transition-colors">
         <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
         <span>Upload Document</span>
-      </a>
+      </button>
     </div>
+    {% else %}
+    <a href="{% url 'lending:dashboard' %}" class="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition-colors">
+      <i class="fa-solid fa-arrow-left text-slate-400" aria-hidden="true"></i>
+      <span>Circulation Desk</span>
+    </a>
+    {% endif %}
   </div>
 
   <!-- Event Photos Section -->
@@ -42,9 +47,11 @@
         </h2>
         <span class="text-xs text-slate-400">Click any photo to browse full-screen</span>
       </div>
-      <a href="/admin/club/eventphoto/add/" class="text-xs font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1">
+      {% if user.is_authenticated %}
+      <button onclick="openModal('photoModal')" class="text-xs font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1">
         <i class="fa-solid fa-plus text-[10px]" aria-hidden="true"></i> Upload New Photo
-      </a>
+      </button>
+      {% endif %}
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -63,9 +70,11 @@
       <div class="col-span-full py-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
         <i class="fa-regular fa-image text-3xl text-slate-300 mb-2 block" aria-hidden="true"></i>
         <p class="text-xs text-slate-500">No event photos uploaded yet.</p>
-        <a href="/admin/club/eventphoto/add/" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:underline">
+        {% if user.is_authenticated %}
+        <button onclick="openModal('photoModal')" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:underline">
           <i class="fa-solid fa-plus" aria-hidden="true"></i> Add the first photo
-        </a>
+        </button>
+        {% endif %}
       </div>
       {% endfor %}
     </div>
@@ -78,9 +87,11 @@
         <i class="fa-solid fa-podcast text-indigo-600" aria-hidden="true"></i>
         Club Podcasts &amp; Audio Comprehension
       </h2>
-      <a href="/admin/club/podcast/add/" class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 inline-flex items-center gap-1">
+      {% if user.is_authenticated %}
+      <button onclick="openModal('podcastModal')" class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 inline-flex items-center gap-1">
         <i class="fa-solid fa-plus text-[10px]" aria-hidden="true"></i> Add Episode
-      </a>
+      </button>
+      {% endif %}
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -108,9 +119,11 @@
       <div class="col-span-full py-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
         <i class="fa-solid fa-headphones text-3xl text-slate-300 mb-2 block" aria-hidden="true"></i>
         <p class="text-xs text-slate-500">No podcasts published yet.</p>
-        <a href="/admin/club/podcast/add/" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline">
+        {% if user.is_authenticated %}
+        <button onclick="openModal('podcastModal')" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline">
           <i class="fa-solid fa-plus" aria-hidden="true"></i> Add the first podcast episode
-        </a>
+        </button>
+        {% endif %}
       </div>
       {% endfor %}
     </div>
@@ -123,9 +136,11 @@
         <i class="fa-solid fa-file-arrow-down text-emerald-600" aria-hidden="true"></i>
         Documents &amp; Past Papers
       </h2>
-      <a href="/admin/club/clubdocument/add/" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1">
+      {% if user.is_authenticated %}
+      <button onclick="openModal('docModal')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1">
         <i class="fa-solid fa-plus text-[10px]" aria-hidden="true"></i> Upload Document
-      </a>
+      </button>
+      {% endif %}
     </div>
 
     <div class="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 shadow-sm overflow-hidden">
@@ -148,20 +163,20 @@
       <div class="py-8 text-center bg-slate-50">
         <i class="fa-regular fa-folder-open text-3xl text-slate-300 mb-2 block" aria-hidden="true"></i>
         <p class="text-xs text-slate-500">No documents or past papers uploaded yet.</p>
-        <a href="/admin/club/clubdocument/add/" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline">
+        {% if user.is_authenticated %}
+        <button onclick="openModal('docModal')" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline">
           <i class="fa-solid fa-plus" aria-hidden="true"></i> Upload a past paper or guide
-        </a>
+        </button>
+        {% endif %}
       </div>
       {% endfor %}
     </div>
   </section>
 </div>
 
-<!-- Modal Lightbox with Navigation Arrows -->
+<!-- Photo Lightbox -->
 <div id="imageLightbox"
-     role="dialog"
-     aria-modal="true"
-     aria-label="Photo lightbox"
+     role="dialog" aria-modal="true" aria-label="Photo lightbox"
      onclick="closeLightbox(event)"
      class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm items-center justify-center p-4"
      style="display:none">
@@ -186,12 +201,114 @@
   </button>
 </div>
 
+{% if user.is_authenticated %}
+<!-- Add Photo Modal -->
+<div id="photoModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6 space-y-4">
+    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+      <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-camera text-amber-600"></i> Upload Event Photo</h2>
+      <button onclick="closeModal('photoModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form action="{% url 'club:add_photo' %}" method="POST" enctype="multipart/form-data" class="space-y-3">
+      {% csrf_token %}
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Photo</label>
+        {{ photo_form.image }}
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Caption</label>
+        {{ photo_form.caption }}
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Event (optional)</label>
+        {{ photo_form.event }}
+      </div>
+      <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 px-3 rounded-lg text-xs shadow-sm transition">Upload Photo</button>
+    </form>
+  </div>
+</div>
+
+<!-- Add Podcast Modal -->
+<div id="podcastModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+      <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-podcast text-indigo-600"></i> Add Podcast Episode</h2>
+      <button onclick="closeModal('podcastModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form action="{% url 'club:add_podcast' %}" method="POST" enctype="multipart/form-data" class="space-y-3">
+      {% csrf_token %}
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Title</label>
+        {{ podcast_form.title }}
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Episode #</label>
+          {{ podcast_form.episode_number }}
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Duration (min)</label>
+          {{ podcast_form.duration_minutes }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
+        {{ podcast_form.description }}
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Audio File (.mp3)</label>
+        {{ podcast_form.audio_file }}
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Or External URL</label>
+        {{ podcast_form.external_url }}
+      </div>
+      <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-3 rounded-lg text-xs shadow-sm transition">Save Episode</button>
+    </form>
+  </div>
+</div>
+
+<!-- Upload Document Modal -->
+<div id="docModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6 space-y-4">
+    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+      <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-file-arrow-up text-emerald-600"></i> Upload Document</h2>
+      <button onclick="closeModal('docModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form action="{% url 'club:add_document' %}" method="POST" enctype="multipart/form-data" class="space-y-3">
+      {% csrf_token %}
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Title</label>
+        {{ doc_form.title }}
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+        {{ doc_form.category }}
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Description (optional)</label>
+        {{ doc_form.description }}
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">File (PDF, DOCX, EPUB, XLSX)</label>
+        {{ doc_form.file }}
+      </div>
+      <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-3 rounded-lg text-xs shadow-sm transition">Upload Document</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
 <script type="application/json" id="gallery-data">[{% for pic in photos %}{"url":"{{ pic.image.url|escapejs }}","caption":"{{ pic.caption|escapejs }}","event":"{% if pic.event %}{{ pic.event.title|escapejs }}{% endif %}"}{% if not forloop.last %},{% endif %}{% endfor %}]</script>
 
-<!-- Lightbox Carousel Script -->
 <script>
-  const galleryImages = JSON.parse(document.getElementById('gallery-data').textContent);
+  // Modal helpers
+  function openModal(id) { document.getElementById(id).classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.body.style.overflow = ''; }
+  document.querySelectorAll('[id$="Modal"]').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); }));
 
+  // Lightbox
+  const galleryImages = JSON.parse(document.getElementById('gallery-data').textContent);
   let currentIndex = 0;
   const lightbox = document.getElementById('imageLightbox');
   const lightboxImg = document.getElementById('lightboxImg');
@@ -205,7 +322,7 @@
     lightboxImg.src = item.url;
     lightboxImg.alt = item.caption;
     lightboxCaption.textContent = item.caption;
-    lightboxSub.textContent = item.event ? 'Événement : ' + item.event : '';
+    lightboxSub.textContent = item.event ? 'Événement : ' + item.event : '';
     lightboxCounter.textContent = (currentIndex + 1) + ' / ' + galleryImages.length;
   }
 
@@ -222,32 +339,15 @@
     document.body.style.overflow = '';
   }
 
-  function nextImage(e) {
-    if (e) e.stopPropagation();
-    if (!galleryImages.length) return;
-    currentIndex = (currentIndex + 1) % galleryImages.length;
-    updateLightbox();
-  }
-
-  function prevImage(e) {
-    if (e) e.stopPropagation();
-    if (!galleryImages.length) return;
-    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
-    updateLightbox();
-  }
+  function nextImage(e) { if (e) e.stopPropagation(); if (!galleryImages.length) return; currentIndex = (currentIndex + 1) % galleryImages.length; updateLightbox(); }
+  function prevImage(e) { if (e) e.stopPropagation(); if (!galleryImages.length) return; currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length; updateLightbox(); }
 
   document.querySelectorAll('.photo-card').forEach(function(card) {
-    card.addEventListener('click', function() {
-      openLightbox(parseInt(this.dataset.index));
-    });
-    card.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' || e.key === ' ') openLightbox(parseInt(this.dataset.index));
-    });
+    card.addEventListener('click', function() { openLightbox(parseInt(this.dataset.index)); });
+    card.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') openLightbox(parseInt(this.dataset.index)); });
   });
 
-  function closeLightbox(e) {
-    if (e.target === lightbox) forceCloseLightbox();
-  }
+  function closeLightbox(e) { if (e.target === lightbox) forceCloseLightbox(); }
 
   document.addEventListener('keydown', (e) => {
     if (lightbox.style.display === 'none' || !lightbox.style.display) return;

@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from lending.models import Borrower
-from .forms import ClubEventForm, DELFResourceForm
+from .forms import ClubEventForm, DELFResourceForm, EventPhotoForm, ClubDocumentForm, PodcastEpisodeForm
 from .models import (
     Attendance,
     ClubDocument,
@@ -115,18 +115,48 @@ def media_hub(request):
     photos = EventPhoto.objects.select_related('event').order_by('-id')[:12]
     documents = ClubDocument.objects.all().order_by('category', '-uploaded_at')
     podcasts = PodcastEpisode.objects.all()
-
-    if request.method == 'POST':
-        if not request.user.is_authenticated:
-            messages.error(request, "Veuillez vous connecter pour téléverser des fichiers.")
-            return redirect('login')
-
-        action_type = request.POST.get('action_type')
-        ...
-
     context = {
         'photos': photos,
         'documents': documents,
         'podcasts': podcasts,
+        'photo_form': EventPhotoForm(),
+        'doc_form': ClubDocumentForm(),
+        'podcast_form': PodcastEpisodeForm(),
     }
     return render(request, 'club/media_hub.html', context)
+
+
+@login_required
+def add_photo(request):
+    if request.method == 'POST':
+        form = EventPhotoForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Photo uploaded successfully.")
+        else:
+            messages.error(request, "Photo upload failed. Please check the form.")
+    return redirect('club:media_hub')
+
+
+@login_required
+def add_document(request):
+    if request.method == 'POST':
+        form = ClubDocumentForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Document uploaded successfully.")
+        else:
+            messages.error(request, "Document upload failed. Please check the form.")
+    return redirect('club:media_hub')
+
+
+@login_required
+def add_podcast(request):
+    if request.method == 'POST':
+        form = PodcastEpisodeForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Podcast episode added successfully.")
+        else:
+            messages.error(request, "Podcast upload failed. Please check the form.")
+    return redirect('club:media_hub')
